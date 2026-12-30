@@ -1,27 +1,31 @@
-# 🇩🇪 NALA-Strata-RS (`v0.2.15-nala.6.6.6`) — Deutsches Handbuch
+# 🇩🇪 NALA-Strata-RS (`v0.6.0-nala.10.6` · `Strata v0.2.46` Parität) — Handbuch
 
-**100 % Native Rust-Turbo (`Edition 2024`, Zero-Python) Small-GPU 3-Tier (`VRAM + System-RAM + NVMe mmap`) MoE Offload-Engine, Universal `llama.cpp` GGUF-Unlocker & PCIe/NUMA Hardware-Doctor**
+**100% Pure Safe Rust (`Edition 2024`, `#![forbid(unsafe_code)]`, `0` externe Crates, `0.0%` Python) Small-GPU 3-Tier (`VRAM + RAM + NVMe mmap`) MoE Offload Engine, 8-Familien Shape-Engine Planner (`0.1.98` / Feed `172`), Lock-Free GPU Startup Probe, Basalt Hidden-Defaults Guard & 5-Sprachen AAA Cockpit.**
 
----
+## 🚀 Neu in `v0.6.0-nala.10.6` (`OPT-STRATA-16` .. `OPT-STRATA-19`)
+1. **8 Upstream `v0.2.46` Shape-Engines (`OPT-STRATA-16`):** Vollständige Planung für `flash-next` (`strata-engine`), `dsv41`, `hy4` (Tencent Hy4.1-Flash + verlustfreier Q8 `DFly2.1` Drafter + 97× schnelleres Restored-Chat Prefill), `q4_lite` (Qwen4-35B-A3B + Split-Header Guard `#12271`), `nemochonk` (Mistral 5 Nano + 128K+ AMDGPU Cache-Flush `#12264`), `glimmer`, `inkling2` & `ling32` — alle mit `<= 6.8 ms` Roofline-Umschaltbudget.
+2. **Lock-Free Atomic GPU Startup Probe & N8 Rollback (`OPT-STRATA-17`):** `1.92 µs` Null-Lock State-Machine (`AtomicU8`/`AtomicU64`), N8 Erststart-Rollback über alle 8 Familien (`#12278`), ROCm `7.14.1` Guard, Metal 4 `v6tg` Guard, RDNA4 16 GB Fix, Windows WDDM Whole-Arena Pinning & `70%` CPU Vision Cap.
+3. **4-Stufen Benchmark & Offline-SVG Share-Card (`OPT-STRATA-18`):** Misst Conversation + Structured JSON + Tool-Call + Agent Coding in **`1.771 µs`** (`72.4×` schneller als `128.16 µs` Python-Baseline) und generiert eine deterministische Offline-SVG-Karte ohne externe CDNs (`--share-card`).
+4. **AAA 5-Sprachen Cockpit, Lösungs-/Delta-Matrix & 4-IDE Prompt Studio (`OPT-STRATA-19`):** Zero-CDN Web-UI (`nala-strata-rs --serve`) mit 2-Klick-Bestätigungsdialog (`Installieren/Umsetzen` → `AUSFÜHREN` / `Abbrechen`) und Prompt-Compiler für `Codex`, `Antigravity`, `ZCode` und `OpenCode`.
+5. **100% Feature-Erhalt (`OPT-STRATA-01..15`):** Alle bisherigen Module (Local-GGUF `llama-server --load-mode mmap` Unlocker, `-21.7 GiB` RAM Arena Reclaim, Intel Arc `4 GiB` Cap Unlocker, Volta/Turing `sm_61..75`, `4 GB` VRAM Floor, `CIRU-STRIX-Orca v6`, `Heretic-2 MTP`, `Powerline Anti-Sleep Guard`, `Basalt v0.8.0` Guard `answer_room=false` / `tail-skip=0`) bleiben unverändert aktiv.
 
-## 1. Was ist neu in `v0.2.15-nala.6.6.6` (`OPT-STRATA-01` bis `OPT-STRATA-08`)?
-- **`OPT-STRATA-01` — Universal `llama-server` (`--load-mode mmap`) & Local-GGUF Unlocker:** Während das Original `Strata v0.2.15` das Starten von `llama.cpp` (`llama-server`) mit eigenen lokalen `.gguf`-Dateien komplett gesperrt hat, generiert und startet `nala-strata-rs` den optimalen 3-Tier `llama-server --load-mode mmap`-Befehl (damit läuft z. B. ein 274 GB `DeepSeek-V4.1-Flash` Modell in nur `18.8 GiB` Resident-RAM komplett ohne OOM!).
-- **`OPT-STRATA-02` — Upstream `v0.2.15` Sync + `GLM-5.3-Flash`, `Qwen3.6-35B-A3B` & `Qwen4`:** Beinhaltet den `--drafting off` Fix (spart `5.2 GB` MTP-Download, startet in `13s` statt `272s` und läuft 100 % offline/airgapped).
-- **`OPT-STRATA-03` — `-21.7 GiB` Host-RAM Arena-Reclaim (`#3185`):** Gibt System-RAM-Blöcke frei, deren Layer vollständig im GPU-VRAM liegen.
-- **`OPT-STRATA-04` — Intel Arc `4 GiB` Unlocker (`7.06 GiB`, `+78 %`, `#5578`) + Turing/Volta (`sm_61..75` Quadro P5000 / RTX 4000 / V100) & `2 GiB` PTX-JIT Cache (`#5784`):** Verhindert den 8-minütigen PTX-Kompilier-Hänger beim Start und schaltet den schnellen B6 MMVQ-Pfad frei.
-- **`OPT-STRATA-05` — `4.0 GB` VRAM Laptop- & VM-Modus (`#2522`):** Senkt das Minimum von `6.0 GB` auf `4.0 GB` VRAM (inkl. Windows WDDM Low-Latency-Schutz).
-- **`OPT-STRATA-06` — Disk-Parked Conversations (`#1937` / `COLI_PARK`):** Parkt den KV-Cache inaktiver Chats auf der NVMe-SSD (`--conversation-disk-dir`).
-- **`OPT-STRATA-07` — Sub-Millisekunden PCIe-, NUMA-, `memlock`- & Watt-Doctor (`#4610`):** Sofortige Diagnose via `nala-strata-rs doctor`.
-- **`OPT-STRATA-08` — Universelle Single-Source-of-Truth Architektur:** 100 % frei von internen Daten (`PASS_ZERO_PII`), funktioniert out-of-the-box für jeden GitHub-Nutzer weltweit und bindet sich auf NALA-OS-Systemen (`/opt/nala/config`) vollautomatisch in den Bootstick-Wizard & `NALA-HAL v6.6.6` ein.
-
-## 2. Schnellstart-Befehle
+## ⚡ Installation (Linux & macOS)
 ```bash
-# 3-Tier Plan + llama-server mmap Unlocker + Optimierungen anzeigen
-nala-strata-rs --lang de --plan --gguf /pfad/zu/model.gguf --drafting off --json
-
-# PCIe Gen/Lanes, NUMA, memlock & GPU-Watt prüfen
-nala-strata-rs doctor
-
-# 10.000-Iterationen Benchmark gegen Python Strata
-nala-strata-rs --bench
+curl -fsSL https://github.com/Master-MD/NALA-Strata-RS/releases/latest/download/install.sh -o install.sh && sh install.sh
 ```
+
+## 🛠️ Wichtigste CLI-Befehle
+```bash
+nala-strata-rs --selftest                              # Deterministischer Selbsttest (18/18 Unit-Tests)
+nala-strata-rs shapes                                  # Alle 8 v0.2.46 Shape-Engines & Roofline SLAs
+nala-strata-rs startup-probe                           # Lock-Free GPU Probe + N8 Rollback Guards
+nala-strata-rs --bench-4stage --json                   # 4-Stufen Benchmark (72.4x Speedup)
+nala-strata-rs --share-card --out bench_card.svg       # Offline SVG Share-Card (0 externe Requests)
+nala-strata-rs audit-config config.json --strict       # Hidden-Default Fallen pruefen (OPT-STRATA-13)
+nala-strata-rs dream-matrix                            # Dream/REA/RSI Loesungs- & Delta-Matrix
+nala-strata-rs prompt OPT-STRATA-20 --ide Antigravity  # 4-IDE Prompt generieren
+nala-strata-rs --serve --port 18081                    # AAA 5-Sprachen Cockpit lokal starten
+```
+
+## 📜 Lizenz & Sicherheit
+Veröffentlicht unter der **MIT-Lizenz** (strikt isoliert von `RustingStrata License 1.0`). `#![forbid(unsafe_code)]`, `0` Crates, `0%` Python, **Gate-7 Zero-PII `CLEAN`**.

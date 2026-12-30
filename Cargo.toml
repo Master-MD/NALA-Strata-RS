@@ -1,10 +1,10 @@
 [package]
 name = "nala-strata-rs"
-version = "0.4.1-nala.9.1"
+version = "0.6.0-nala.10.6"
 edition = "2024"
 authors = ["NALA-OS Open-Source Engineering", "Original Math & Sharding Catalog: Niko1221/Strata (MIT)"]
 license = "MIT"
-description = "100% Native Safe-Rust Small-GPU & UMA 3-Tier MoE Engine, CIRU-STRIX-Orca v6.0 gfx1151 HIP/Paged-PLE/64GB-Prompt-Cache Planner, Powerline IEEE-1901 Anti-Deep-Sleep Heartbeat & Universal GGUF Unlocker (v0.4.0)"
+description = "100% Pure Safe Rust (Edition 2024, Zero-Python, 0 Crates) Strata v0.2.46 (0.1.98) 8-Family Small-GPU & UMA 3-Tier MoE Engine, Lock-Free N8 Startup Probe, Basalt v0.8.0 Guard, 4-Stage Bench + Offline SVG Card & AAA 5-Language 2-Click Dream/REA/RSI Cockpit"
 
 [[bin]]
 name = "nala-strata-rs"
